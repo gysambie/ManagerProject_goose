@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Manager</title>
+    <link rel="stylesheet" href="UI_style.css">
+</head>
+<body >
+    
+    <div class="app">
+        <!-- Левая часть -->
+        <div class="left-panel">
+            <div class="top-buttons">
+                <button class="btn-orange" id="but_creat">новый</button>
+                <button class="btn-orange">настройки</button>
+            </div>
+
+            <div class="center-mascot">
+                <!-- Сюда вставь свой спрайт гуся: <img src="goose.png" alt="goose"> -->
+                
+            </div>
+
+            <button class="btn-gray" id="open_po"><img src="img/Group 2.png" alt="goose button for OP"></button>
+        </div>
+
+        <!-- Правая панель проектов -->
+        <div class="right-panel">
+            <div class="projects-list">
+                <div class="project-card">
+                    <div class="project-icon">
+                        py
+                    </div>
+                    <span class="project-name">name progect</span>
+                    <span style="font-size: 10px; color: rgb(68, 68, 68);" class="project-name">path</span>
+                    <div>
+                        <button id="open_file" style="background-color: rgb(47, 47, 47); margin: 0 0 13px;" class="btn-orange">open</button>
+                        <button id="delete_file" style="background-color: rgb(47, 47, 47); margin: 0 0 20px;" class="btn-orange">delete</button>
+                        
+                    </div>
+                </div>
+                <div id="project-card" class="project-card" >
+                    <div class="project-icon">
+                        py
+                    </div>
+                    <span class="project-name">name progect</span>
+                    <span id="path" style="font-size: 10px; color: rgb(68, 68, 68);" class="project-name path">path</span>
+                    <div>
+                        <button style="background-color: rgb(47, 47, 47); margin: 0 0 13px;" class="btn-orange open_file">open</button>
+                        <button id="delete_file" style="background-color: rgb(47, 47, 47); margin: 0 0 20px;" class="btn-orange delete_file">delete</button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно создания проекта -->
+    <div class="modal-overlay" id="modal-new">
+        <div class="modal-box">
+            <h2>new project</h2>
+            <input type="text" id="input-name" placeholder="Name Progekt">
+
+            <!-- 3 кнопки выбора типа проекта -->
+            <!-- Выпадающий список выбора типа проекта -->
+                <select class="lang-select" id="select-lang">
+                    <option value=".cpp">.cpp</option>
+                    <option value=".py">.py</option>
+                    <option value=".qt">.qt</option>
+                    <option value=".java">.java</option>
+                    <option value=".html">.html</option>
+                    <option value=".cs">.cs</option>
+                    <option value=".c">.c</option>
+                </select>
+
+
+            <div class="modal-buttons">
+                <button class="btn-orange" id="btn-ok">Creat</button>
+                <button class="btn-gray" id="btn-cancel">Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно "О ПО" -->
+    <div class="modal-overlay" id="modal_po">
+        <div class="modal-box about-box">
+            <div class="modal-header">
+                <button class="close-x" id="btn-about-x">✖</button>
+                <h3>о по</h3>
+                
+            </div>
+
+            <div class="about-content">
+                <div class="about-goose"></div>
+                <h2 class="about-title">Project Manager</h2>
+                <span class="version-badge">v0.0.1</span>
+                
+                <p class="about-desc">
+                    Удобный лаунчер для быстрого открытия и управления твоими проектами.
+                </p>
+
+                <div class="about-credits">
+                    <span>Разработчик: <b>goose</b></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <script src="script.js"></script>
+</body>
+</html>
