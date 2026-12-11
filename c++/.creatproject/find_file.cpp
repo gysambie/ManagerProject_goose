@@ -27,7 +27,7 @@ class json_s{
             if(!file.is_open()){
                 std::cerr<<"ERROR NO FILE";
             }
-            file<<data.dump(4);
+            file << data.dump(4);
         }
         bool openfile(std::string path){
             if(!fs::exists(path)){

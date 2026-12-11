@@ -2,6 +2,7 @@ import webview
 import subprocess
 import os
 from pathlib import Path
+import json
 
 MODULES_DIR  = Path(__file__).parent / "modules"
 REQUIRED_MODULES = [
@@ -22,6 +23,9 @@ def check_modules():
         return False
     return True
 class Api:
+    def ofWinodw(self):
+        webview.winodw[0].destroy()
+    
     def run_creator(self,exe_path,project_name):
         cmd= [exe_path,project_name]
         try:
@@ -30,9 +34,14 @@ class Api:
         except Exception as e:
             print("Ошибка запуска")
             return False
+    def openFileSetting(self):
+        with open(".filesTXT/settings.json","r", encoding="utf-8")as file:
+            loaded=json.load(file);
+            return loaded
 if __name__ == "__main__":
     check_modules()
 api = Api()
-subprocess.Popen([str("modules/find_file.exe"), "2","projects"])
-webview.create_window('projectManager','UI_main.html', width=900,height=600)
+data = api.openFileSetting()
+subprocess.Popen([str("modules/find_file.exe"), "2",data["path_project"]])
+webview.create_window('projectManager','UI_main.html', width=900,height=600, frameless=True)
 webview.start()
