@@ -24,7 +24,7 @@ def check_modules():
     return True
 class Api:
     def ofWinodw(self):
-        webview.winodw[0].destroy()
+        webview.winodws[0].destroy()
     
     def run_creator(self,exe_path,project_name):
         cmd= [exe_path,project_name]
@@ -38,10 +38,19 @@ class Api:
         with open(".filesTXT/settings.json","r", encoding="utf-8")as file:
             loaded=json.load(file);
             return loaded
+    def openCPPcreateproject(self,name, type):
+        subprocess.Popen([str("modules/create_project.exe"), "2",str(name),str(type)])
+        print("create project  name: ",name,"  type: ",type)
+    def openJSON(self):
+        with open(".filesTXT/allfilepath.json", "r", encoding="utf-8") as f:
+            return json.load(f)
+
 if __name__ == "__main__":
     check_modules()
+
+
 api = Api()
 data = api.openFileSetting()
 subprocess.Popen([str("modules/find_file.exe"), "2",data["path_project"]])
-webview.create_window('projectManager','UI_main.html', width=900,height=600, frameless=True)
+webview.create_window('projectManager','UI_main.html', width=900,height=600, js_api=api ,frameless=True)
 webview.start()

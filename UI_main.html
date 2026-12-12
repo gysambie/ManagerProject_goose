@@ -55,33 +55,31 @@
     </div>
 
     <!-- Окно создания проекта -->
-    <div class="modal-overlay" id="modal-new">
+    <div style="transition: all 0.4s ease;" class="modal-overlay" id="modal-new" >
         <div class="modal-box">
             <h2>new project</h2>
-            <input type="text" id="input-name" placeholder="Name Progekt">
+            <input style="transition: all 0.5 ease;" type="text" id="input-name" placeholder="Name Progekt">
 
             <!-- 3 кнопки выбора типа проекта -->
             <!-- Выпадающий список выбора типа проекта -->
                 <select class="lang-select" id="select-lang">
-                    <option value=".cpp">.cpp</option>
-                    <option value=".py">.py</option>
-                    <option value=".qt">.qt</option>
-                    <option value=".java">.java</option>
-                    <option value=".html">.html</option>
-                    <option value=".cs">.cs</option>
-                    <option value=".c">.c</option>
+                    <option value="cpp">.cpp</option>
+                    <option value="py">.py</option>
+                    <option value="java">.java</option>
+                    <option value="html">.html</option>
+                    <option value="c">.c</option>
                 </select>
 
 
             <div class="modal-buttons">
-                <button class="btn-orange" id="btn-ok">Creat</button>
+                <button class="btn-orange" id="btn_creat">Creat</button>
                 <button class="btn-gray" id="btn-cancel">Out</button>
             </div>
         </div>
     </div>
 
     <!-- Окно "О ПО" -->
-    <div class="modal-overlay" id="modal_po">
+    <div class="modal-overlay" id="modal_po" style="transition: all 0.2s ease;">
         <div class="modal-box about-box">
             <div class="modal-header">
                 <button class="close-x" id="btn-about-x">✖</button>
