@@ -4,6 +4,7 @@
 #include <string>
 #include <map>
 #include "json.hpp"
+#include <vector>
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
@@ -61,9 +62,31 @@ int main(int argc, char *argv[]){
 
     json_s ALLFILEPATH(".filesTXT/allfilepath.json");
     int i=0;
+    struct pathFILESI{
+    std::string name;
+    std::string path;
+    std::string type="none";
+    };
+    std::vector<pathFILESI> masiv;
+    for(const auto g: fs::directory_iterator("projects")){
+        std::string name = g.path().stem().string();
+        std::string type;
+        std::string paths=g.path().string();
+        for(const auto c: fs::directory_iterator(g.path().string())){
+            if(c.path().stem().string()=="main"){
+                type= c.path().extension().string();
+                break;
+            }
+            
+        }
+        masiv.push_back({name,paths,type});
+    }
     for(const auto g: fs::directory_iterator("projects")){
         std::string path = g.path().string();
-        ALLFILEPATH.data[i] = path;
+        ALLFILEPATH.data[i][1] = masiv[i].name;
+        ALLFILEPATH.data[i][2] = masiv[i].type;
+        ALLFILEPATH.data[i][3] = masiv[i].path;
+
         i++;
 
     }

@@ -1,8 +1,27 @@
 [
-    "projects\\asdas",
-    "projects\\cpp",
-    "projects\\gg",
-    "projects\\html",
-    "projects\\java",
-    "projects\\py"
+    [
+        "asdasd",
+        ".cpp",
+        "projects\\asdasd"
+    ],
+    [
+        "asdasdas",
+        ".cpp",
+        "projects\\asdasdas"
+    ],
+    [
+        "ghbd",
+        "",
+        "projects\\ghbd"
+    ],
+    [
+        "sadgsdf",
+        ".html",
+        "projects\\sadgsdf"
+    ],
+    [
+        "test",
+        ".cpp",
+        "projects\\test"
+    ]
 ]

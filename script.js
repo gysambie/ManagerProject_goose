@@ -20,6 +20,48 @@ cards_project.addEventListener('click',(event)=>{
 });
 
 
+
+window.add
+function addNewProject(name, type,path){
+    const calassAddProject=document.getElementById("project-list-all");
+    const div = document.createElement("div");
+
+    div.className="project-card";
+
+    div.innerHTML=`
+        
+        <div style="font-size:15px;" class="project-icon">
+            ${type}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <span class="project-name">${name}</span>
+            <span id="path" style="font-size: 10px; color: rgb(68, 68, 68);" class="project-name path">${path}</span>
+        </div>
+        <div style="display:flex;flex-direction:row; gap:3px;">
+            <button style=" margin: 0 0 13px;" class="btn-orange open_file">📂</button>
+            <button style=" margin: 0 0 20px;" class="btn-orange delete_file">🗑️</button>
+
+                        
+        </div>
+       
+    
+    `;
+    calassAddProject.appendChild(div);
+                
+}
+
+async function addAllProjectStartFile() {
+    const allprojects = await window.pywebview.api.openJSON();
+
+    for (let i = 0; i < allprojects.length; i++) {
+        addNewProject(allprojects[i][0], allprojects[i][1], allprojects[i][2]);
+    }
+}
+window.addEventListener('pywebviewready', addAllProjectStartFile);
+
+
+
+
 function playAnim(el, type) {
     if (type === "open") {
         el.style.display = "flex";
@@ -46,7 +88,7 @@ function playAnim(el, type) {
     
 }
 
-document.getElementById("btn_creat").addEventListener('click',()=>{
+document.getElementById("btn_creat").addEventListener('click',async()=>{
     
     const textimput= document.getElementById("input-name");
     const TypeProject= document.getElementById("select-lang").value;
@@ -73,8 +115,14 @@ document.getElementById("btn_creat").addEventListener('click',()=>{
             
 
         }, 600);
-        window.pywebview.api.openCPPcreateproject(nameText, TypeProject);
-        setTimeout(()=>{menu.style.display = 'none';menu.style.transform="scale(100%)";},700)
+        let Allinfpath= await window.pywebview.api.openCPPcreateproject(nameText, TypeProject);
+        if(Allinfpath){
+            addNewProject(Allinfpath[5],Allinfpath[2],Allinfpath[6]);
+        }
+        else{
+            console.log("ERROR");
+        }
+            setTimeout(()=>{menu.style.display = 'none';menu.style.transform="scale(100%)";},700)
         textimput.value = "";
         
     }

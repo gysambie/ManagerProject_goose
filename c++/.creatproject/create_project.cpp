@@ -11,7 +11,7 @@ std::string pathDefault="projects";
 bool IsdefaultPath =false;
 namespace fs=std::filesystem;
 std::vector<std::string> allType;
-bool create_file(const std::string &filepath,const std::string &nameFile,const std::string &fileType){
+std::string create_file(const std::string &filepath,const std::string &nameFile,const std::string &fileType){
     std::string path;
     std::string Filetypes=".";
     if(!fs::exists(filepath)){
@@ -39,8 +39,11 @@ bool create_file(const std::string &filepath,const std::string &nameFile,const s
 
     filemain<<time;   
     
-    
-    return true;
+    std::cout<<'\n'<<nameFile<<'\n';
+    std::cout<<filepath+'/'+nameFile+"/main"+Filetypes<<'\n';
+    std::cout<<fileType<<'\n';
+
+    return nameFile,fileType,filepath+'/'+nameFile+"/main"+Filetypes;
 }
 int main(int argc,char *argv[]){
     STARTUPINFOA si = {sizeof(si)};
@@ -52,8 +55,8 @@ int main(int argc,char *argv[]){
     for(const auto g: fs::directory_iterator("templates")){
         allType.push_back({g.path().filename().string()});
     }
-    std::string cmd = "modules/createfilesave.exe 2 .filesTXT";
-    std::ifstream file(".filesTXT/settings.json");
+    std::string cmd = "modules/createfilesave.exe 2 .filesTXT\n";
+    std::ifstream file(".filesTXT/settings.json\n");
     if(!file.is_open()){
         if(CreateProcessA(NULL,cmd.data(),NULL,NULL,FALSE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi)){
             CloseHandle(pi.hProcess);

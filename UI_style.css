@@ -55,7 +55,7 @@ body {
 }
 
 .btn-orange:hover {
-    background-color: #ff7f24;
+    transform: scale(107%);
 }
 
 .btn-orange:active {
@@ -118,21 +118,25 @@ body {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
     transition: transform 0.1s, background-color 0.15s;
 }
-#open_file{
-    display: none;
-    transition: all 0.3s ease;
-
-}
-#delete_file{
-    display: none;
+.open_file,
+.delete_file{
+    background-color: rgb(47, 47, 47);
+    opacity: 0;
     transition: all 0.3s ease;
 }
 .project-card:hover {
     background-color: #ff7f24;
 }
-.project-card:hover #delete_file, .project-card:hover #open_file{
-    display: flex;
+.delete_file:hover{
+     background-color: rgb(167, 0, 0);
 }
+.project-card:hover .delete_file{
+    opacity: 1;
+}
+.project-card:hover .open_file{
+    opacity: 1;
+}
+
 
 .project-icon {
     width: 44px;
@@ -261,3 +265,5 @@ body {
     transform: scale(1.10);
 
 }
+
+

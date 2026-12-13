@@ -39,11 +39,15 @@ class Api:
             loaded=json.load(file);
             return loaded
     def openCPPcreateproject(self,name, type):
-        subprocess.Popen([str("modules/create_project.exe"), "2",str(name),str(type)])
+        
+        result = subprocess.run([str("modules/create_project.exe"), "2",str(name),str(type)], capture_output=True,text=True,encoding="utf-8")
         print("create project  name: ",name,"  type: ",type)
+        return result.stdout.splitlines()
     def openJSON(self):
         with open(".filesTXT/allfilepath.json", "r", encoding="utf-8") as f:
             return json.load(f)
+    
+
 
 if __name__ == "__main__":
     check_modules()
