@@ -17,6 +17,12 @@ cards_project.addEventListener('click',(event)=>{
         console.log("путь к файлу: ",path_text);
         alert(path_text);
     }
+    if(event.target.classList.contains('delete_file')){
+
+        console.log("delite");
+        const car = event.target.closest('.project-card');
+        car.remove();
+    }
 });
 
 
@@ -39,7 +45,7 @@ function addNewProject(name, type,path){
         </div>
         <div style="display:flex;flex-direction:row; gap:3px;">
             <button style=" margin: 0 0 13px;" class="btn-orange open_file">📂</button>
-            <button style=" margin: 0 0 20px;" class="btn-orange delete_file">🗑️</button>
+            <button  style=" margin: 0 0 20px;" class="btn-orange delete_file">🗑️</button>
 
                         
         </div>
@@ -49,6 +55,7 @@ function addNewProject(name, type,path){
     calassAddProject.appendChild(div);
                 
 }
+
 
 async function addAllProjectStartFile() {
     const allprojects = await window.pywebview.api.openJSON();
@@ -153,3 +160,13 @@ exit_po.addEventListener('click', () =>{
     playAnim(menu_po ,"close");
 
 });
+const but= document.querySelector(".delete_file");
+if(but){
+    but.addEventListener ('click', ()=>{
+        const csd= document.querySelector(".delete_file");
+        if(csd){
+            console.log("delite");
+            csd.parentElement.parentElement.remove();
+        }    
+    });
+}

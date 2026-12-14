@@ -35,6 +35,6 @@ int main(int argc, char *argv[]){
         std::cerr<<"dont normal file";
         exit(-1);
     }
-    fs::remove(path);
+    fs::remove_all(path);
     return 0;
 }
