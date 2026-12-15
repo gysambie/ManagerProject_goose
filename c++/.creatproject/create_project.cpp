@@ -6,7 +6,7 @@
 #include "json.hpp"
 #include <windows.h>
 #include <iterator>
-nlohmann::json set;
+
 std::string pathDefault="projects";
 bool IsdefaultPath =false;
 namespace fs=std::filesystem;
@@ -55,8 +55,8 @@ int main(int argc,char *argv[]){
     for(const auto g: fs::directory_iterator("templates")){
         allType.push_back({g.path().filename().string()});
     }
-    std::string cmd = "modules/createfilesave.exe 2 .filesTXT\n";
-    std::ifstream file(".filesTXT/settings.json\n");
+    std::string cmd = "modules/createfilesave.exe 2 .filesTXT";
+    std::ifstream file(".filesTXT/settings.json");
     if(!file.is_open()){
         if(CreateProcessA(NULL,cmd.data(),NULL,NULL,FALSE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi)){
             CloseHandle(pi.hProcess);

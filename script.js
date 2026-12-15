@@ -21,6 +21,9 @@ cards_project.addEventListener('click',(event)=>{
 
         console.log("delite");
         const car = event.target.closest('.project-card');
+        const path= car.querySelector("#namePath #path").textContent;
+        console.log(path);
+        window.pywebview.api.delete(path)
         car.remove();
     }
 });
@@ -39,11 +42,11 @@ function addNewProject(name, type,path){
         <div style="font-size:15px;" class="project-icon">
             ${type}
         </div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
+        <div id="namePath" style="display:flex; flex-direction:column; gap:10px;">
             <span class="project-name">${name}</span>
             <span id="path" style="font-size: 10px; color: rgb(68, 68, 68);" class="project-name path">${path}</span>
         </div>
-        <div style="display:flex;flex-direction:row; gap:3px;">
+        <div style=" display:flex;flex-direction:row; gap:1px; padding: 1px;">
             <button style=" margin: 0 0 13px;" class="btn-orange open_file">📂</button>
             <button  style=" margin: 0 0 20px;" class="btn-orange delete_file">🗑️</button>
 

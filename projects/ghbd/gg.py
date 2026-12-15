@@ -1,1 +1,0 @@
-print("Helo New Project") #вывод

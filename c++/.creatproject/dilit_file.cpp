@@ -18,9 +18,6 @@ int main(int argc, char *argv[]){
             CloseHandle(pi.hProcess);
             CloseHandle(pi.hThread);
             WaitForSingleObject(pi.hProcess, INFINITE);
-
-
-
         }
     }
     if(!fileSettings.is_open()){
@@ -29,12 +26,13 @@ int main(int argc, char *argv[]){
     }
     nlohmann::json filesettingl = nlohmann::json::parse(fileSettings);
     std::string nameProject=argv[2];
-    std::string path= filesettingl["path_project"]; path+= "/"+nameProject;
+    std::string path=argv[2];
     std::cout<<path<<'\n';
-    if(!fs::exists(path)){
-        std::cerr<<"dont normal file";
+    if(fs::exists(path)!=true){
+        std::cerr<<"dont normal file\n";
         exit(-1);
     }
     fs::remove_all(path);
+    std::cout<<path<<"           "<<filesettingl["path_project"]<<'/'+nameProject;
     return 0;
 }

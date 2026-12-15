@@ -46,7 +46,9 @@ class Api:
     def openJSON(self):
         with open(".filesTXT/allfilepath.json", "r", encoding="utf-8") as f:
             return json.load(f)
-    
+    def delete(self, ptch):
+        subprocess.run([str("modules/delete_file.exe"),"2",str(ptch)]);
+
 
 
 if __name__ == "__main__":
