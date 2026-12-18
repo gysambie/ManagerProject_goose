@@ -35,21 +35,41 @@ class Api:
             print("Ошибка запуска")
             return False
     def openFileSetting(self):
-        with open(".filesTXT/settings.json","r", encoding="utf-8")as file:
-            loaded=json.load(file);
-            return loaded
+        try:            
+            with open(".filesTXT/settings.json","r", encoding="utf-8")as file:
+
+                loaded=json.load(file);
+
+                return loaded
+        except FileNotFoundError:
+            subprocess.run([str("modules/creat_saves_FILE.exe"), "2", str(".filesTXT/settings.json")])
+            with open(".filesTXT/settings.json","r", encoding="utf-8")as file:
+            
+                loaded=json.load(file);
+            
+                return loaded
+
     def openCPPcreateproject(self,name, type):
         
         result = subprocess.run([str("modules/create_project.exe"), "2",str(name),str(type)], capture_output=True,text=True,encoding="utf-8")
         print("create project  name: ",name,"  type: ",type)
         return result.stdout.splitlines()
-    def openJSON(self):
-        with open(".filesTXT/allfilepath.json", "r", encoding="utf-8") as f:
+    def openJSON(self, path):
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     def delete(self, ptch):
         subprocess.run([str("modules/delete_file.exe"),"2",str(ptch)]);
 
+    def startOpenFileShow(self,TypeName, Path):
+        paaa=Path,R"\main.",TypeName
+        print(paaa)
+        print(paaa)
 
+        subprocess.run([str("modules/open_menu_open_file.exe"),"2",str(paaa) ])
+    def saveJSON(self, path, data):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        return True
 
 if __name__ == "__main__":
     check_modules()
@@ -58,5 +78,7 @@ if __name__ == "__main__":
 api = Api()
 data = api.openFileSetting()
 subprocess.Popen([str("modules/find_file.exe"), "2",data["path_project"]])
+subprocess.Popen([str("modules/find_all_theme_s.exe"), "2",data["path_project"]])
+
 webview.create_window('projectManager','UI_main.html', width=900,height=600, js_api=api ,frameless=True)
 webview.start(debug=True)

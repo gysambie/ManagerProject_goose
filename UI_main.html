@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Project Manager</title>
     <link rel="stylesheet" href="UI_style.css">
+    <link id="theme-style" rel="stylesheet" href="themes/theme-graphite.css">
 </head>
 <body >
     
@@ -12,7 +13,7 @@
         <div class="left-panel">
             <div class="top-buttons">
                 <button class="btn-orange" id="but_creat">новый</button>
-                <button class="btn-orange">настройки</button>
+                <button id="btn_settings" class="btn-orange">настройки</button>
             </div>
             <div>
                 
@@ -34,7 +35,6 @@
                 </div>
             </div>
         </div>
-    </div>
 
     <!-- Окно создания проекта -->
     <div style="transition: all 0.4s ease;" class="modal-overlay" id="modal-new" >
@@ -84,9 +84,47 @@
             </div>
         </div>
     </div>
-    
+    <style>
+        
+
+    </style>
+    <div id="menu_settings" >
+        <div id="menu-set"  style="box-shadow: 0 0 250px black; padding: 20px; height: 500px;width: 600px; position: fixed;top: 50%;left: 50%;transform: translate(-50%, -50%); z-index: 9999; background-color: rgb(63, 63, 63); border-radius: 20px; outline: 5px solid black; transition: all;">
+            <label id="out_menu_settings">❌</label>
+            <div style="gap: 5px; margin: 10px; display: flex; flex-direction: row;">
+                <div style="display: flex; flex-direction: column;">
+                    <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">base</label>
+                    <div style="display: flex; flex-direction: row;">
+                        <input id="iput_path_asd" placeholder="path to vscode.exe" style="" type="text">
+                        <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 60px; ">path to vs code</label>
+
+                    </div>
+                    <button style="margin: 4px;" class="btn-orange select_file">select file</button>
+                    
+                </div>
+                    
+                
+            </div>
+            <div>
+                <div style="display: flex; flex-direction: column;">
+                    
+                    <h5 style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">ALL themes</h5>
+                </div>
+                <h4 id="on_theme" style="font-family: Arial, Helvetica, sans-serif; color: rgb(34, 172, 30);margin-left: 10px; ">on theme: asdasdasdasd</h4>
+                
+                <div id="muni_card_theme" style="background-color: rgb(16, 16, 16); overflow: auto; display: flex; gap: 5px; flex-direction: column; height: 150px; width: 400px; margin: 10px ; outline: 1px solid rgb(78, 78, 78); border-radius: 15px;" class="projects-list">
+                    
+                    
+                </div>
+                
+
+
+            </div>
+        </div>
+    </div>
 
 
     <script src="script.js"></script>
+    
 </body>
 </html>

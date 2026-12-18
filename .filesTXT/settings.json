@@ -1,4 +1,5 @@
-
 {
-    "path_project": "projects"
+    "on_theme": "theme-indigo",
+    "path_project": "projects",
+    "path_themes": "themes"
 }

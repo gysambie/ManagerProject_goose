@@ -1,0 +1,38 @@
+[
+    {
+        "name": "theme-apple",
+        "path": "themes\\theme-apple.css"
+    },
+    {
+        "name": "theme-aurora",
+        "path": "themes\\theme-aurora.css"
+    },
+    {
+        "name": "theme-crimson",
+        "path": "themes\\theme-crimson.css"
+    },
+    {
+        "name": "theme-ember",
+        "path": "themes\\theme-ember.css"
+    },
+    {
+        "name": "theme-graphite",
+        "path": "themes\\theme-graphite.css"
+    },
+    {
+        "name": "theme-indigo",
+        "path": "themes\\theme-indigo.css"
+    },
+    {
+        "name": "theme-neon",
+        "path": "themes\\theme-neon.css"
+    },
+    {
+        "name": "theme-paper",
+        "path": "themes\\theme-paper.css"
+    },
+    {
+        "name": "theme-pukish-kakish",
+        "path": "themes\\theme-pukish-kakish.css"
+    }
+]

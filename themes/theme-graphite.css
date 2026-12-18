@@ -1,0 +1,492 @@
+/* ============================================================
+   PROJECT MANAGER — тема «Графит» (Linear / Vercel)
+   Это НАДСТРОЙКА поверх UI_style.css: вёрстка и расположение
+   элементов остаются из UI_style.css, здесь только внешний вид.
+
+   Подключение в UI_main.html:
+       <link rel="stylesheet" href="UI_style.css">
+       <link id="theme-style" rel="stylesheet" href="themes/theme-graphite.css">
+   ============================================================ */
+
+:root {
+    --bg:      #0a0a0b;
+    --surface: rgba(17, 17, 19, .78);
+    --panel:   rgba(255, 255, 255, .03);
+    --panel-2: rgba(255, 255, 255, .06);
+    --border:  #232326;
+    --border-2:#34343a;
+    --text:    #ededf0;
+    --muted:   #8f8f98;
+    --accent:  #ededf0;
+    --danger:  #f87171;
+    --radius:  7px;
+    --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+/* --- фон и база -------------------------------------------- */
+
+body {
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(10, 10, 11, .72), rgba(10, 10, 11, .86)),
+        url("../img/Group 1.png");
+    background-position: center;
+    background-size: cover;
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #5b5bd6;
+    outline-offset: 2px;
+}
+
+::selection {
+    background: #3b3b7a;
+    color: #fff;
+}
+
+/* --- кнопки ------------------------------------------------ */
+
+.btn-orange,
+.btn-gray {
+    border-radius: var(--radius);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease,
+                color .15s ease, opacity .15s ease;
+}
+
+.btn-orange:hover,
+.btn-orange:active,
+.btn-gray:hover {
+    transform: none;
+}
+
+/* основная кнопка — светлая плашка */
+.btn-orange {
+    background-color: var(--accent);
+    border: 1px solid transparent;
+    color: #0a0a0b;
+    padding: 9px 14px;
+}
+
+.btn-orange:hover {
+    background-color: #ffffff;
+}
+
+.btn-orange:active {
+    background-color: #d4d4d8;
+}
+
+/* вторая кнопка — прозрачная с рамкой */
+.btn-gray {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 14px;
+}
+
+.btn-gray:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+    color: var(--text);
+}
+
+/* --- левая колонка ----------------------------------------- */
+
+.top-buttons {
+    gap: 8px;
+}
+
+.top-buttons .btn-orange {
+    width: 100%;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+/* «новый» — акцентная, «настройки» — вторичная */
+.top-buttons .btn-orange:first-child {
+    background-color: var(--accent);
+    color: #0a0a0b;
+    border-color: transparent;
+}
+
+.top-buttons .btn-orange:first-child:hover {
+    background-color: #ffffff;
+}
+
+.top-buttons .btn-orange + .btn-orange {
+    background-color: var(--panel);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.top-buttons .btn-orange + .btn-orange:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+}
+
+#open_po {
+    width: 180px;
+    padding: 0;
+    opacity: .85;
+    transition: opacity .15s ease;
+}
+
+#open_po:hover {
+    transform: none;
+    opacity: 1;
+}
+
+#open_po img {
+    display: block;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* --- правая панель: список проектов ------------------------ */
+
+.right-panel {
+    width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: none;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.projects-list {
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.project-card {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    gap: 12px;
+    box-shadow: none;
+    cursor: default;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.project-card:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+}
+
+.project-icon {
+    width: 38px;
+    height: 38px;
+    background-color: #0a0a0b;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.project-name {
+    flex: 1;
+    padding-right: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-align: left;
+    word-break: break-word;
+}
+
+/* путь к файлу приходит с inline-стилями из script.js */
+.project-card .path {
+    color: var(--muted) !important;
+    font-family: var(--mono);
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+/* кнопки «открыть» и «удалить» внутри карточки */
+.project-card .open_file,
+.project-card .delete_file {
+    margin: 0 !important;
+    padding: 6px 8px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: none;
+    opacity: 0;
+}
+
+.project-card:hover .open_file,
+.project-card:hover .delete_file,
+.project-card .open_file:focus-visible,
+.project-card .delete_file:focus-visible {
+    opacity: 1;
+}
+
+.project-card .open_file:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+    color: var(--text);
+}
+
+.project-card .delete_file:hover {
+    background-color: rgba(248, 113, 113, .12);
+    border-color: rgba(248, 113, 113, .35);
+    color: var(--danger);
+}
+
+.projects-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.projects-list::-webkit-scrollbar-thumb {
+    background: #2e2e33;
+    border-radius: 10px;
+}
+
+.projects-list::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
+/* --- модальные окна ---------------------------------------- */
+
+.modal-overlay {
+    background: rgba(5, 5, 7, .72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-box {
+    width: 360px;
+    background: #111113;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    gap: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+}
+
+.modal-box h2,
+.modal-box h3 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+.modal-box input[type="text"] {
+    background: #0a0a0b;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.modal-box input[type="text"]::placeholder {
+    color: #5c5c66;
+}
+
+.modal-box input[type="text"]:focus {
+    border-color: #3f3f46;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .06);
+}
+
+#input-name:hover {
+    transform: none;
+}
+
+/* выпадающий список языка */
+.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background-color: #0a0a0b;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238f8f98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 34px 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .15s ease;
+}
+
+.lang-select:hover,
+.lang-select:focus {
+    border-color: #3f3f46;
+}
+
+.lang-select option {
+    background: #111113;
+    color: var(--text);
+}
+
+.modal-buttons {
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.modal-buttons > button {
+    flex: 1;
+    width: auto;
+}
+
+/* окно «о по» */
+.about-box {
+    width: 360px;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#btn-about-x {
+    margin: 0;
+    padding: 4px 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    transform: none;
+    transition: color .15s ease, background-color .15s ease;
+}
+
+#btn-about-x:hover {
+    transform: none;
+    background-color: var(--panel-2);
+    color: var(--text);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.about-goose {
+    width: 64px;
+    height: 64px;
+    background: #0a0a0b url("../img/Group 2.png") center / 48px no-repeat;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.about-title {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.version-badge {
+    padding: 2px 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.about-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.about-credits {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.about-credits b {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* --- окно настроек (у него inline-стили — перекрываем !important) --- */
+
+#menu-set {
+    background: #111113 !important;
+    border-radius: 12px !important;
+    outline: 1px solid var(--border) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .55) !important;
+}
+
+#menu-set label {
+    margin-left: 4px !important;
+    color: var(--muted) !important;
+    font-family: var(--font) !important;
+    font-size: 13px !important;
+}
+
+#iput_path_asd {
+    width: 260px;
+    margin-left: 0;
+    padding: 8px 10px;
+    background: #0a0a0b;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    box-shadow: none;
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+    transform: none;
+    transition: border-color .15s ease;
+}
+
+#iput_path_asd:hover,
+#iput_path_asd:focus {
+    background: #0a0a0b;
+    border-color: #52525b;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

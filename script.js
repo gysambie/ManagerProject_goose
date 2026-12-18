@@ -1,3 +1,5 @@
+
+
 const but_creat = document.getElementById("but_creat");
 const modal = document.getElementById("modal-new");
 const out_creat = document.getElementById("btn-cancel");
@@ -10,12 +12,69 @@ const but_ok_create_project = document.getElementById("btn_creat");
 
 let jsonfile;
 FILE_PATH = ".filesTXT/allfilepath.json";
+async function setthemeSetting(){
+   const jsonSettings= await window.pywebview.api.openJSON(".filesTXT/settings.json");
+   const name = jsonSettings.on_theme || "app-graphite";
+   document.querySelector("#theme-style").href = `themes/${name}.css`;
+   document.querySelector("#on_theme").textContent = `selected file: ${name}`;
+   
+
+}
+async function setsettings(thema) {
+    const setting = await window.pywebview.api.openJSON(".filesTXT/settings.json");
+    setting["on_theme"] = thema;
+    window.pywebview.api.saveJSON(".filesTXT/settings.json", setting);    
+}
+
+document.querySelector("#muni_card_theme").addEventListener('click',(event)=>{
+    if (event.target.classList.contains('open_file_css')) {
+        const card = event.target.closest(".card_theme");
+        const label = card.querySelector("#path_theme");
+        const name = label.getAttribute("value") || label.value || label.textContent.trim();
+
+    
+        document.querySelector("#on_theme").textContent = `selected file: ${name}`;
+
+    
+        const themeLink = document.querySelector("#theme-style");
+        themeLink.href = name.endsWith(".css") ? name : `themes/${name}.css`;
+        setsettings(name);
+    }
+});
+
+
+async function createThemecard() {
+    
+    const allThememasiv= await window.pywebview.api.openJSON(".filesTXT/allthemepath.json");
+    for(let i=0;i<allThememasiv.length;i++){
+        const newcard= document.createElement("div");
+        document.querySelector("#muni_card_theme").appendChild(newcard);
+        newcard.className ="card_theme";
+        newcard.style="padding: 5px; align-items: center; background: rgb(49, 49, 49); outline: 1px solid rgb(129, 129, 129); border-radius: 15px; height: 80px; width: 300px; margin: 10px; display: flex; flex-direction: row; gap: 5px;";
+        newcard.innerHTML=`
+            <div class="box_style" style="outline: 1px rgb(114, 114, 114);">
+
+            </div>
+            <label id="path_theme" style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 60px; ">${allThememasiv[i]["name"]}</label>
+            <button style="margin-left: 6px;" class="but_yes open_file_css">✔️</button>
+
+
+
+
+    
+    
+        `;
+
+    }
+}
+window.addEventListener("pywebviewready", setthemeSetting);
+window.addEventListener('pywebviewready',createThemecard);
 cards_project.addEventListener('click',(event)=>{
     if(event.target.classList.contains('open_file')){
         const card=event.target.closest('.project-card');
         const path_text=card.querySelector('.path').textContent;
-        console.log("путь к файлу: ",path_text);
-        alert(path_text);
+        const type=card.querySelector(".project-icon");
+        window.pywebview.api.startOpenFileShow(type, path_text)
     }
     if(event.target.classList.contains('delete_file')){
 
@@ -61,7 +120,7 @@ function addNewProject(name, type,path){
 
 
 async function addAllProjectStartFile() {
-    const allprojects = await window.pywebview.api.openJSON();
+    const allprojects = await window.pywebview.api.openJSON(".filesTXT/allfilepath.json");
 
     for (let i = 0; i < allprojects.length; i++) {
         addNewProject(allprojects[i][0], allprojects[i][1], allprojects[i][2]);
@@ -97,7 +156,15 @@ function playAnim(el, type) {
     }
     
 }
+document.getElementById("btn_settings").addEventListener('click', ()=>{
+    const menu_settings=document.getElementById("menu_settings");
+    menu_settings.style.display= "flex";
 
+});
+document.getElementById("out_menu_settings").addEventListener('click', ()=>{
+    const menu_settings=document.getElementById("menu_settings");
+    menu_settings.style.display= "none";
+});
 document.getElementById("btn_creat").addEventListener('click',async()=>{
     
     const textimput= document.getElementById("input-name");

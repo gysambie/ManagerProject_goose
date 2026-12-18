@@ -265,5 +265,59 @@ body {
     transform: scale(1.10);
 
 }
+#iput_path_asd{
+    margin-left: 30px; border-radius: 3px; outline: 5px solid black; transform: scale(150%); color: aliceblue; background: rgb(41, 41, 41); outline: 2px solid black; transition: all 0.2s ease; border: none;text-align: center;font-size: 8px; width: 170px;
+    box-shadow: 5px 5px 9px black;
+}
+#iput_path_asd:hover{
+    transform: scale(160%);
+    background: rgb(120, 120, 120);
+}
+#iput_path_asd:focus{
+    transform: scale(165%);
+    background: rgb(120, 120, 120);
 
 
+}
+#menu_settings{
+    display: none;
+}
+
+#out_menu_settings{
+    transition: all 0.2s ease;
+    
+    font-size: 15px;
+    margin: 10px;
+
+}
+#out_menu_settings:hover{
+    transform: scale(130%);
+    text-shadow:0 0 10px red;
+}
+#out_menu_settings:active{
+    transform: scale(140%);
+
+}
+.box_style{
+    margin: 4px; border-radius: 10px; width: 60px; height: 60px; background-color: rgb(27, 27, 27);outline: 1px solid rgb(33, 33, 33); margin: 1px;
+    padding: 4px;
+}
+.but_yes{
+    border: none;
+    background-color: rgb(37, 37, 37);
+    outline:1px solid rgb(172, 172, 172);
+    transition: all 0.2s ease;
+    border-radius: 5px;
+    height: 40px;
+    width: 40px;
+
+}
+.but_yes:hover{
+    background-color: green;
+    
+    outline:1px solid rgb(16, 161, 19);
+
+}
+.but_yes:active{
+    transform: scale(110%);
+}

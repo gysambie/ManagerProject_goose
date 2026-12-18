@@ -1,0 +1,590 @@
+/* ============================================================
+   PROJECT MANAGER — тема «Индиго» (глубокий космос · синий неон)
+   Надстройка поверх UI_style.css: вёрстка и расположение
+   элементов остаются из UI_style.css, здесь только внешний вид.
+
+   Подключение в UI_main.html:
+       <link rel="stylesheet" href="UI_style.css">
+       <link id="theme-style" rel="stylesheet" href="themes/theme-indigo.css">
+   ============================================================ */
+
+:root {
+    --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+    --bg:        #070b1a;
+    --surface:   rgba(13, 20, 42, .72);
+    --panel:     rgba(120, 150, 255, .05);
+    --panel-2:   rgba(120, 150, 255, .11);
+    --border:    rgba(120, 150, 255, .17);
+    --border-2:  rgba(120, 150, 255, .40);
+    --text:      #e8edff;
+    --muted:     #8c96c4;
+    --accent:    #6ea8ff;
+    --accent-2:  #8b7bff;
+    --accent-ink: #050914;
+    --danger:    #ff6b7a;
+    --glow:      rgba(110, 168, 255, .5);
+    --radius:    9px;
+}
+
+/* --- база --------------------------------------------------- */
+
+body {
+    background-color: var(--bg);
+    background-image: radial-gradient(900px 620px at 88% -8%, rgba(110, 168, 255, .28), transparent 62%), radial-gradient(760px 600px at 0% 108%, rgba(139, 123, 255, .26), transparent 60%), linear-gradient(180deg, rgba(7, 11, 26, .80), rgba(7, 11, 26, .94)), url("../img/Group 1.png");
+    background-position: center;
+    background-size: cover;
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #6ea8ff;
+    outline-offset: 2px;
+}
+
+::selection {
+    background: rgba(110, 168, 255, .38);
+    color: #ffffff;
+}
+
+/* --- кнопки ------------------------------------------------- */
+
+.btn-orange,
+.btn-gray {
+    border-radius: var(--radius);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease,
+                color .15s ease, box-shadow .2s ease, filter .15s ease;
+}
+
+.btn-orange:hover,
+.btn-orange:active,
+.btn-gray:hover {
+    transform: none;
+}
+
+.btn-orange {
+    background: linear-gradient(135deg, #6ea8ff, #8b7bff);
+    border: 1px solid transparent;
+    color: var(--accent-ink);
+    padding: 9px 14px;
+    box-shadow: 0 6px 18px -8px rgba(110, 168, 255, .55);
+}
+
+.btn-orange:hover {
+    box-shadow: 0 0 24px -2px rgba(110, 168, 255, .55), 0 8px 22px -8px rgba(139, 123, 255, .6);
+    filter: brightness(1.07);
+}
+
+.btn-orange:active {
+    filter: brightness(.94);
+}
+
+.btn-gray {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 14px;
+}
+
+.btn-gray:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+    color: var(--text);
+}
+
+/* --- левая колонка ------------------------------------------ */
+
+.top-buttons {
+    gap: 8px;
+}
+
+.top-buttons .btn-orange {
+    width: 100%;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.top-buttons .btn-orange:first-child {
+    background: linear-gradient(135deg, #6ea8ff, #8b7bff);
+    color: var(--accent-ink);
+    border-color: transparent;
+    box-shadow: 0 6px 18px -8px rgba(110, 168, 255, .55);
+}
+
+.top-buttons .btn-orange:first-child:hover {
+    box-shadow: 0 0 24px -2px rgba(110, 168, 255, .55), 0 8px 22px -8px rgba(139, 123, 255, .6);
+    filter: brightness(1.07);
+}
+
+.top-buttons .btn-orange + .btn-orange {
+    background: var(--panel);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.top-buttons .btn-orange + .btn-orange:hover {
+    background: var(--panel-2);
+    border-color: var(--border-2);
+}
+
+#open_po {
+    width: 180px;
+    padding: 0;
+    opacity: .88;
+    transition: opacity .15s ease, filter .2s ease;
+}
+
+#open_po:hover {
+    transform: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 14px var(--glow));
+}
+
+#open_po img {
+    display: block;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* --- правая панель: список проектов ------------------------- */
+
+.right-panel {
+    width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    box-shadow: 0 0 0 1px rgba(110, 168, 255, .06), 0 22px 60px -24px rgba(60, 100, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.projects-list {
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.project-card {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    gap: 12px;
+    box-shadow: none;
+    cursor: default;
+    transition: background-color .15s ease, border-color .15s ease,
+                box-shadow .2s ease, transform .15s ease;
+}
+
+.project-card:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+    box-shadow: 0 0 0 1px rgba(110, 168, 255, .25), 0 10px 28px -14px rgba(110, 168, 255, .55);
+    transform: translateY(-1px);
+}
+
+.project-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, rgba(110, 168, 255, .28), rgba(139, 123, 255, .24));
+    border: 1px solid rgba(120, 150, 255, .34);
+    border-radius: 9px;
+    color: #c3d6ff;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+.project-name {
+    flex: 1;
+    padding-right: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-align: left;
+    word-break: break-word;
+    text-shadow: none;
+}
+
+/* путь к файлу приходит с inline-стилями из script.js */
+.project-card .path {
+    color: var(--muted) !important;
+    font-family: var(--mono);
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+/* кнопки «открыть» и «удалить» внутри карточки */
+.project-card .open_file,
+.project-card .delete_file {
+    margin: 0 !important;
+    padding: 6px 8px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity .15s ease, background-color .15s ease,
+                border-color .15s ease, color .15s ease;
+}
+
+.project-card:hover .open_file,
+.project-card:hover .delete_file,
+.project-card .open_file:focus-visible,
+.project-card .delete_file:focus-visible {
+    opacity: 1;
+}
+
+.project-card .open_file:hover {
+    background-color: var(--panel-2);
+    border-color: var(--border-2);
+    color: var(--text);
+}
+
+.project-card .delete_file:hover {
+    background-color: rgba(255, 107, 122, .14);
+    border-color: rgba(255, 107, 122, .42);
+    color: var(--danger);
+}
+
+.projects-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.projects-list::-webkit-scrollbar-thumb {
+    background: rgba(110, 168, 255, .4);
+    border-radius: 10px;
+}
+
+.projects-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(110, 168, 255, .68);
+}
+
+/* --- модальные окна ---------------------------------------- */
+
+.modal-overlay {
+    background: rgba(3, 6, 16, .74);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-box {
+    width: 360px;
+    background: linear-gradient(170deg, #101a38, #0b1226);
+    border: 1px solid rgba(120, 150, 255, .25);
+    border-radius: 14px;
+    padding: 22px;
+    gap: 14px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 60px -22px rgba(110, 168, 255, .5);
+}
+
+.modal-box h2,
+.modal-box h3 {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-shadow: none;
+}
+
+.modal-box input[type="text"] {
+    background: #070d20;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.modal-box input[type="text"]::placeholder {
+    color: #6f7bb0;
+}
+
+.modal-box input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110, 168, 255, .2);
+}
+
+#input-name:hover {
+    transform: none;
+}
+
+/* выпадающий список языка */
+.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background-color: #070d20;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238c96c4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 34px 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.lang-select:hover,
+.lang-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110, 168, 255, .2);
+}
+
+.lang-select option {
+    background: #0c1430;
+    color: var(--text);
+}
+
+.modal-buttons {
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.modal-buttons > button {
+    flex: 1;
+    width: auto;
+}
+
+/* окно «о по» */
+.about-box {
+    width: 360px;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#btn-about-x {
+    margin: 0;
+    padding: 4px 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    transform: none;
+    transition: color .15s ease, background-color .15s ease;
+}
+
+#btn-about-x:hover {
+    transform: none;
+    background-color: rgba(255, 107, 122, .12);
+    color: var(--danger);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.about-goose {
+    width: 64px;
+    height: 64px;
+    background: #0b1226 url("../img/Group 2.png") center / 48px no-repeat;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.about-title {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.version-badge {
+    padding: 2px 8px;
+    background: rgba(110, 168, 255, .12);
+    border: 1px solid rgba(110, 168, 255, .34);
+    border-radius: 999px;
+    color: #a9c8ff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.about-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.about-credits {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.about-credits b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* --- окно настроек (у него inline-стили — перекрываем !important) --- */
+
+#menu-set {
+    background: linear-gradient(160deg, #0f1836, #0a1024) !important;
+    border-radius: 16px !important;
+    outline: 1px solid rgba(120, 150, 255, .28) !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .75), 0 0 80px -28px rgba(110, 168, 255, .55) !important;
+}
+
+#menu-set h5 {
+    color: var(--muted) !important;
+    font-family: var(--font) !important;
+    font-size: 11px !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+#menu-set label {
+    margin-left: 4px !important;
+    color: var(--muted) !important;
+    font-family: var(--font) !important;
+    font-size: 13px !important;
+}
+
+#out_menu_settings {
+    cursor: pointer;
+    color: var(--muted);
+    transition: color .15s ease;
+}
+
+#out_menu_settings:hover {
+    transform: none;
+    text-shadow: none;
+    color: var(--danger);
+}
+
+#out_menu_settings:active {
+    transform: none;
+}
+
+#iput_path_asd {
+    width: 260px;
+    margin-left: 0;
+    padding: 8px 10px;
+    background: #070d20;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    box-shadow: none;
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+    transform: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+#iput_path_asd:hover,
+#iput_path_asd:focus {
+    background: #070d20;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110, 168, 255, .2);
+    transform: none;
+}
+
+#on_theme {
+    color: #7fb7ff !important;
+    font-family: var(--font) !important;
+    text-shadow: none;
+}
+
+/* карточки тем в настройках (у них inline-стили из script.js) */
+#muni_card_theme {
+    background-color: rgba(6, 10, 24, .65) !important;
+    outline-color: var(--border) !important;
+    border-radius: 12px !important;
+}
+
+#muni_card_theme .card_theme {
+    background-color: var(--panel) !important;
+    outline-color: var(--border) !important;
+    border-radius: 12px !important;
+    transition: background-color .15s ease, outline-color .15s ease, box-shadow .2s ease;
+}
+
+#muni_card_theme .card_theme:hover {
+    background-color: var(--panel-2) !important;
+    outline-color: var(--border-2) !important;
+    box-shadow: 0 0 0 1px rgba(110, 168, 255, .25), 0 10px 28px -14px rgba(110, 168, 255, .55);
+}
+
+#muni_card_theme .card_theme label {
+    color: var(--text) !important;
+    font-family: var(--font) !important;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+#muni_card_theme .box_style {
+    background: linear-gradient(135deg, #6ea8ff, #8b7bff) !important;
+    outline-color: transparent !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+
+#muni_card_theme .but_yes {
+    background-color: var(--panel-2) !important;
+    outline-color: var(--border-2) !important;
+    color: var(--text) !important;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+#muni_card_theme .but_yes:hover {
+    background-color: var(--accent) !important;
+    outline-color: var(--accent) !important;
+    color: var(--accent-ink) !important;
+    box-shadow: 0 0 16px -4px var(--glow);
+}
+
+#muni_card_theme .but_yes:active {
+    transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

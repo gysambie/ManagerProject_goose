@@ -9,24 +9,20 @@ class CreateJsonSetting{
     public:
         nlohmann::json data;
         std::string path;
-        std::ofstream file;
-        CreateJsonSetting(std::string p):path(p),file(p){
-            
-            if(!file.is_open()){
-                std::cerr<<"ERROR NO FILE";
-                exit(-1);
-            }
-            std::cout<<"Create File Saving";
-            file << data.dump(4);
-        }
-        ~CreateJsonSetting(){
+        
+        CreateJsonSetting(std::string p):path(p){}
+        
+        bool save(){
+            std::ofstream file(path);
             if(!file.is_open()){
                 std::cerr<<"ERROR NO FILE";
                 
-                exit(-1);
+                return false;
             }
-            file<<"";
+            std::cout<<"Create File Saving";
             file << data.dump(4);
+            file << "";
+            
         }
 
 
@@ -39,10 +35,19 @@ int main(int argc,char *argv[]){
         return -1;
     }
     
-    nlohmann::json defald;
-    defald["path_project"] = "projects";
-    CreateJsonSetting test(argv[2]);
-    test.data=defald;
+    nlohmann::json defald = {
+        {"path_project", "projects"}, 
+        {"path_themes", "themes"}, 
+        {"on_theme", "app-graphite"}
+    };
+    
+    
+    
 
+    CreateJsonSetting test(argv[2]);
+    
+    
+    test.data=defald;
+    test.save();
 
 }
