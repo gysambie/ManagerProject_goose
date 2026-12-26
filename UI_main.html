@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Project Manager</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="UI_style.css">
-    <link id="theme-style" rel="stylesheet" href="themes/theme-graphite.css">
+    <link id="theme-style" rel="stylesheet" href="themes/theme-cyberpunk.css">
 </head>
 <body >
     
@@ -12,8 +13,8 @@
         
         <div class="left-panel">
             <div class="top-buttons">
-                <button class="btn-orange" id="but_creat">новый</button>
-                <button id="btn_settings" class="btn-orange">настройки</button>
+                <button class="btn-orange" id="but_creat">Новый проект</button>
+                <button id="btn_settings" class="btn-orange">Настройки</button>
             </div>
             <div>
                 
@@ -23,7 +24,7 @@
                 
             </div>
 
-            <button class="btn-gray" id="open_po"><img src="img/Group 2.png" alt="goose button for OP"></button>
+            <button class="btn-gray" id="open_po"><img src="img/Group 2.png" alt="Кнопка «О программе»"></button>
         </div>
 
         
@@ -39,8 +40,8 @@
     <!-- Окно создания проекта -->
     <div style="transition: all 0.4s ease;" class="modal-overlay" id="modal-new" >
         <div class="modal-box">
-            <h2>new project</h2>
-            <input style="transition: all 0.5 ease;" type="text" id="input-name" placeholder="Name Progekt">
+            <h2>Новый проект</h2>
+            <input style="transition: all 0.5 ease;" type="text" id="input-name" placeholder="Название проекта">
 
             <!-- 3 кнопки выбора типа проекта -->
             <!-- Выпадающий список выбора типа проекта -->
@@ -50,12 +51,14 @@
                     <option value="java">.java</option>
                     <option value="html">.html</option>
                     <option value="c">.c</option>
+                    <option value="qt">qt</option>
+
                 </select>
 
 
             <div class="modal-buttons">
-                <button class="btn-orange" id="btn_creat">Creat</button>
-                <button class="btn-gray" id="btn-cancel">Out</button>
+                <button class="btn-orange" id="btn_creat">Создать</button>
+                <button class="btn-gray" id="btn-cancel">Отмена</button>
             </div>
         </div>
     </div>
@@ -65,7 +68,7 @@
         <div class="modal-box about-box">
             <div class="modal-header">
                 <button class="close-x" id="btn-about-x">✖</button>
-                <h3>о по</h3>
+                <h3>О программе</h3>
                 
             </div>
 
@@ -75,7 +78,7 @@
                 <span class="version-badge">v0.0.1</span>
                 
                 <p class="about-desc">
-                    Удобный лаунчер для быстрого открытия и управления твоими проектами.
+                    Удобное приложение для быстрого открытия и управления проектами.
                 </p>
 
                 <div class="about-credits">
@@ -93,13 +96,16 @@
             <label id="out_menu_settings">❌</label>
             <div style="gap: 5px; margin: 10px; display: flex; flex-direction: row;">
                 <div style="display: flex; flex-direction: column;">
-                    <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">base</label>
+                    <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">Основное</label>
                     <div style="display: flex; flex-direction: row;">
-                        <input id="iput_path_asd" placeholder="path to vscode.exe" style="" type="text">
-                        <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 60px; ">path to vs code</label>
-
+                        <input id="iput_path_asd" placeholder="Путь к vscode.exe" style="" type="text">
+                        <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 60px; ">Путь к VS Code</label>
                     </div>
-                    <button style="margin: 4px;" class="btn-orange select_file">select file</button>
+                    <div style="display: flex; flex-direction: row;">
+                        <input id="iput_path_projecekt_asd" placeholder="путь к папке проектов" style="" type="text">
+                        <label style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 60px; ">Путь к папке проектов</label>
+                    </div>
+                    <button style="margin: 4px;" class="btn-orange select_file">Выбрать файл</button>
                     
                 </div>
                     
@@ -108,9 +114,9 @@
             <div>
                 <div style="display: flex; flex-direction: column;">
                     
-                    <h5 style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">ALL themes</h5>
+                    <h5 style="font-family: Arial, Helvetica, sans-serif; color: rgb(255, 255, 255);margin-left: 10px; ">Все темы</h5>
                 </div>
-                <h4 id="on_theme" style="font-family: Arial, Helvetica, sans-serif; color: rgb(34, 172, 30);margin-left: 10px; ">on theme: asdasdasdasd</h4>
+                <h4 id="on_theme" style="font-family: Arial, Helvetica, sans-serif; color: rgb(34, 172, 30);margin-left: 10px; ">Тема: не выбрана</h4>
                 
                 <div id="muni_card_theme" style="background-color: rgb(16, 16, 16); overflow: auto; display: flex; gap: 5px; flex-direction: column; height: 150px; width: 400px; margin: 10px ; outline: 1px solid rgb(78, 78, 78); border-radius: 15px;" class="projects-list">
                     
@@ -120,6 +126,11 @@
 
 
             </div>
+            <div style="display: flex; flex-direction: row; ">
+
+                <button id="but_save" style="margin: auto; border-radius: 14px; border: none;  width: 120px; height: 40px; color: aliceblue; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 15px; justify-content:center;">Сохранить</button>
+            </div>
+                
         </div>
     </div>
 

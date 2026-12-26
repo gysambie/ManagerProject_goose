@@ -24,7 +24,7 @@ def check_modules():
     return True
 class Api:
     def ofWinodw(self):
-        webview.winodws[0].destroy()
+        webview.windows[0].destroy()
     
     def run_creator(self,exe_path,project_name):
         cmd= [exe_path,project_name]
@@ -49,9 +49,9 @@ class Api:
             
                 return loaded
 
-    def openCPPcreateproject(self,name, type):
+    def openCPPcreateproject(self, p1, name, type, p4):
         
-        result = subprocess.run([str("modules/create_project.exe"), "2",str(name),str(type)], capture_output=True,text=True,encoding="utf-8")
+        result = subprocess.run([str("modules/create_project.exe"), str(p1), str(name), str(type), str(p4)], capture_output=True,text=True,encoding="utf-8")
         print("create project  name: ",name,"  type: ",type)
         return result.stdout.splitlines()
     def openJSON(self, path):
@@ -70,6 +70,10 @@ class Api:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
         return True
+    def OpenIDE(self, pathProject):
+        subprocess.Popen([str("modules/run_ide.exe"), "2", str(pathProject)])
+
+
 
 if __name__ == "__main__":
     check_modules()
@@ -77,7 +81,7 @@ if __name__ == "__main__":
 
 api = Api()
 data = api.openFileSetting()
-subprocess.Popen([str("modules/find_file.exe"), "2",data["path_project"]])
+subprocess.Popen([str("modules/find_file.exe"), "2",str(api.openJSON(".filesTXT/settings.json")["path_project"])])
 subprocess.Popen([str("modules/find_all_theme_s.exe"), "2",data["path_project"]])
 
 webview.create_window('projectManager','UI_main.html', width=900,height=600, js_api=api ,frameless=True)

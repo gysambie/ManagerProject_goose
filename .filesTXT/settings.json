@@ -1,5 +1,6 @@
 {
-    "on_theme": "theme-indigo",
+    "on_theme": "theme-cyberpunk",
     "path_project": "projects",
-    "path_themes": "themes"
+    "path_themes": "themes",
+    "path_IDE": "D:\\Microsoft_VS_Code\\Code.exe"
 }

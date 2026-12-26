@@ -22,7 +22,7 @@ class CreateJsonSetting{
             std::cout<<"Create File Saving";
             file << data.dump(4);
             file << "";
-            
+            return true;
         }
 
 
@@ -38,7 +38,9 @@ int main(int argc,char *argv[]){
     nlohmann::json defald = {
         {"path_project", "projects"}, 
         {"path_themes", "themes"}, 
-        {"on_theme", "app-graphite"}
+        {"on_theme", "theme-cyberpunk"},
+        {"path_IDE", "none"}
+
     };
     
     

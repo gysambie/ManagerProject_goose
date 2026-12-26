@@ -10,13 +10,24 @@ const prodject_menu = document.getElementById("projects-list");
 const cards_project = document.querySelector('.projects-list');
 const but_ok_create_project = document.getElementById("btn_creat");
 
+
+
+
+
 let jsonfile;
 FILE_PATH = ".filesTXT/allfilepath.json";
+document.getElementById("iput_path_projecekt_asd").addEventListener('input',()=>{
+    document.getElementById("but_save").style.display="flex";
+});
+
 async function setthemeSetting(){
+    const settings = await window.pywebview.api.openJSON(".filesTXT/settings.json");
+    document.getElementById("iput_path_asd").value=settings.path_IDE;
+    document.getElementById("iput_path_projecekt_asd").value=settings.path_project;
    const jsonSettings= await window.pywebview.api.openJSON(".filesTXT/settings.json");
-   const name = jsonSettings.on_theme || "app-graphite";
+   const name = jsonSettings.on_theme || "theme-cyberpunk";
    document.querySelector("#theme-style").href = `themes/${name}.css`;
-   document.querySelector("#on_theme").textContent = `selected file: ${name}`;
+   document.querySelector("#on_theme").textContent = `Тема: ${name}`;
    
 
 }
@@ -33,7 +44,7 @@ document.querySelector("#muni_card_theme").addEventListener('click',(event)=>{
         const name = label.getAttribute("value") || label.value || label.textContent.trim();
 
     
-        document.querySelector("#on_theme").textContent = `selected file: ${name}`;
+        document.querySelector("#on_theme").textContent = `Тема: ${name}`;
 
     
         const themeLink = document.querySelector("#theme-style");
@@ -41,6 +52,10 @@ document.querySelector("#muni_card_theme").addEventListener('click',(event)=>{
         setsettings(name);
     }
 });
+document.getElementById("iput_path_asd").addEventListener('input', ()=>{
+    document.getElementById("but_save").style.display="flex";
+});
+
 
 
 async function createThemecard() {
@@ -74,7 +89,7 @@ cards_project.addEventListener('click',(event)=>{
         const card=event.target.closest('.project-card');
         const path_text=card.querySelector('.path').textContent;
         const type=card.querySelector(".project-icon");
-        window.pywebview.api.startOpenFileShow(type, path_text)
+        window.pywebview.api.OpenIDE(path_text);
     }
     if(event.target.classList.contains('delete_file')){
 
@@ -123,13 +138,30 @@ async function addAllProjectStartFile() {
     const allprojects = await window.pywebview.api.openJSON(".filesTXT/allfilepath.json");
 
     for (let i = 0; i < allprojects.length; i++) {
-        addNewProject(allprojects[i][0], allprojects[i][1], allprojects[i][2]);
+        addNewProject(allprojects[i][2], allprojects[i][0], allprojects[i][1]);
     }
 }
 window.addEventListener('pywebviewready', addAllProjectStartFile);
 
+async function set_paramtr_for_IDE(path_ide) {
+    const settings= await window.pywebview.api.openFileSetting();
+    settings["path_IDE"] = path_ide;
+    window.pywebview.api.saveJSON(".filesTXT/settings.json", settings);
+}
+async function set_paramtr_for_project_path(path_project) {
+    const settings= await window.pywebview.api.openJSON(".filesTXT/settings.json");
+    settings.path_project = path_project;
+    window.pywebview.api.saveJSON(".filesTXT/settings.json", settings);
+}
+document.getElementById("but_save").addEventListener('click', async()=>{
+    const path = document.getElementById("iput_path_asd").value.trim();
+    const path2 = document.getElementById("iput_path_projecekt_asd").value.trim();
 
+    set_paramtr_for_IDE(path);
+    set_paramtr_for_project_path(path2);
+    
 
+});
 
 function playAnim(el, type) {
     if (type === "open") {
@@ -164,6 +196,7 @@ document.getElementById("btn_settings").addEventListener('click', ()=>{
 document.getElementById("out_menu_settings").addEventListener('click', ()=>{
     const menu_settings=document.getElementById("menu_settings");
     menu_settings.style.display= "none";
+    document.getElementById("but_save").style.display="none";
 });
 document.getElementById("btn_creat").addEventListener('click',async()=>{
     
@@ -192,9 +225,9 @@ document.getElementById("btn_creat").addEventListener('click',async()=>{
             
 
         }, 600);
-        let Allinfpath= await window.pywebview.api.openCPPcreateproject(nameText, TypeProject);
-        if(Allinfpath){
-            addNewProject(Allinfpath[5],Allinfpath[2],Allinfpath[6]);
+        let Allinfpath= await window.pywebview.api.openCPPcreateproject("2", nameText, TypeProject, "g");
+        if(Allinfpath && Allinfpath.length >= 3){
+            addNewProject(Allinfpath[0],Allinfpath[1],Allinfpath[2]);
         }
         else{
             console.log("ERROR");

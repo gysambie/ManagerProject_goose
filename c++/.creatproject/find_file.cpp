@@ -58,7 +58,7 @@ class json_s{
 int main(int argc, char *argv[]){
     
     if(!argc==2)return -1;
-    std::string pathFile=*argv;
+    std::string pathFile=argv[2];
 
     json_s ALLFILEPATH(".filesTXT/allfilepath.json");
     int i=0;
@@ -68,7 +68,8 @@ int main(int argc, char *argv[]){
     std::string type="none";
     };
     std::vector<pathFILESI> masiv;
-    for(const auto g: fs::directory_iterator("projects")){
+    if(!std::filesystem::exists(pathFile))return -1;
+    for(const auto g: fs::directory_iterator(pathFile)){
         std::string name = g.path().stem().string();
         std::string type;
         std::string paths=g.path().string();
@@ -81,11 +82,13 @@ int main(int argc, char *argv[]){
         }
         masiv.push_back({name,paths,type});
     }
-    for(const auto g: fs::directory_iterator("projects")){
+    for(const auto g: fs::directory_iterator(pathFile)){
         std::string path = g.path().string();
+        
+        
         ALLFILEPATH.data[i][1] = masiv[i].name;
-        ALLFILEPATH.data[i][2] = masiv[i].type;
-        ALLFILEPATH.data[i][3] = masiv[i].path;
+        ALLFILEPATH.data[i][0] = masiv[i].type;
+        ALLFILEPATH.data[i][2] = masiv[i].path;
 
         i++;
 

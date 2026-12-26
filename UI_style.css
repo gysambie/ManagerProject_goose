@@ -294,6 +294,24 @@ body {
     transform: scale(130%);
     text-shadow:0 0 10px red;
 }
+#but_save{
+    transition: all 0.2s ease;
+    background-color: rgb(44, 44, 44);
+    outline:1px solid white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+#but_save:hover{
+    transform: scale(105%);
+    background-color: green;
+    box-shadow: 0 0 10px green;
+}
+#menu_settings:has(#out_menu_settings:hover) #but_save{
+    transform: scale(140%);
+    background-color: red;
+    box-shadow: 0 0 10px red;
+}
 #out_menu_settings:active{
     transform: scale(140%);
 
@@ -320,4 +338,18 @@ body {
 }
 .but_yes:active{
     transform: scale(110%);
+}
+
+
+#iput_path_projecekt_asd{
+    margin-left: 30px; border-radius: 3px; outline: 5px solid black; transform: scale(150%); color: aliceblue; background: rgb(41, 41, 41); outline: 2px solid black; transition: all 0.2s ease; border: none;text-align: center;font-size: 8px; width: 170px;
+    box-shadow: 5px 5px 9px black;
+}
+#iput_path_projecekt_asd:hover{
+    transform: scale(160%);
+    background: rgb(120, 120, 120);
+}
+#iput_path_projecekt_asd:focus{
+    transform: scale(165%);
+    background: rgb(120, 120, 120);
 }
